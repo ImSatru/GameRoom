@@ -2,6 +2,7 @@ package org.sideichow.gameroomadminapi.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -19,6 +20,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ResourceConflictException.class)
     public ResponseEntity<ApiException> handleResourceConflict(ResourceConflictException exception) {
         return createResponse(exception.getMessage(), HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiException> handleMethodArgumentNotValid(MethodArgumentNotValidException exception) {
+        return createResponse("Invalid input data", HttpStatus.BAD_REQUEST);
     }
 
     private ResponseEntity<ApiException> createResponse(String message, HttpStatus httpStatus) {

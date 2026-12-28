@@ -3,6 +3,8 @@ import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.sideichow.gameroomadminapi.dto.AdministratorDTO;
 import org.sideichow.gameroomadminapi.dto.AdministratorDTOMapper;
+import org.sideichow.gameroomadminapi.dto.AdministratorRequestDTO;
+import org.sideichow.gameroomadminapi.dto.AdministratorRequestDTOMapper;
 import org.sideichow.gameroomadminapi.exception.ResourceConflictException;
 import org.sideichow.gameroomadminapi.exception.ResourceNotFoundException;
 import org.sideichow.gameroomadminapi.model.Administrator;
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
 public class AdministratorService {
     private final AdministratorRepository administratorRepository;
     private final AdministratorDTOMapper administratorDTOMapper;
+    private final AdministratorRequestDTOMapper administratorRequestDTOMapper;
 
     public List<AdministratorDTO> getAllAdministrators() {
         return administratorRepository.findAll()
@@ -31,11 +34,12 @@ public class AdministratorService {
                 .orElseThrow(() -> new ResourceNotFoundException("Administrator with id " + id + " not found"));
     }
 
-    public AdministratorDTO createAdministrator(@NonNull Administrator administrator) {
-        if (administratorRepository.existsByCedula(administrator.getCedula())) {
-            throw new ResourceConflictException("This administrator with cedula " + administrator.getCedula() + " already exists"
+    public AdministratorDTO createAdministrator(@NonNull AdministratorRequestDTO request) {
+        if (administratorRepository.existsByCedula(request.cedula())) {
+            throw new ResourceConflictException("This administrator with cedula " + request.cedula() + " already exists"
             );
         }
+        Administrator administrator = administratorRequestDTOMapper.apply(request);
         return administratorDTOMapper.apply(administratorRepository.save(administrator));
     }
 }

@@ -1,8 +1,9 @@
 package org.sideichow.gameroomadminapi.controller;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.sideichow.gameroomadminapi.dto.AdministratorDTO;
-import org.sideichow.gameroomadminapi.model.Administrator;
+import org.sideichow.gameroomadminapi.dto.AdministratorRequestDTO;
 import org.springframework.web.bind.annotation.*;
 import org.sideichow.gameroomadminapi.service.*;
 import java.util.List;
@@ -24,7 +25,7 @@ public class AdministratorController {
     }
 
     @PostMapping("/create")
-    public AdministratorDTO createAdministrator(@RequestBody Administrator administrator) {
-        return administratorService.createAdministrator(administrator);
+    public AdministratorDTO createAdministrator(@Valid @RequestBody AdministratorRequestDTO request) {
+        return administratorService.createAdministrator(request);
     }
 }
