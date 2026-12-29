@@ -18,7 +18,7 @@ public class GameController {
         return gameService.getGameById(id);
     }
 
-    @GetMapping("/getAllGames")
+    @GetMapping("/getAll")
     public List<Game> getAllGames() {
         return gameService.getAllGames();
     }
@@ -29,7 +29,7 @@ public class GameController {
     }
 
     @PostMapping("/createGame")
-    public Game createGame(Game game) {
+    public Game createGame(@RequestBody Game game) {
         return gameService.createGame(game);
     }
 
