@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import org.sideichow.gameroomadminapi.dto.AdministratorDTO;
 import org.sideichow.gameroomadminapi.dto.AdministratorRequestDTO;
 import org.springframework.web.bind.annotation.*;
-import org.sideichow.gameroomadminapi.service.*;
+import org.sideichow.gameroomadminapi.service.AdministratorService;
 import java.util.List;
 
 @RestController
