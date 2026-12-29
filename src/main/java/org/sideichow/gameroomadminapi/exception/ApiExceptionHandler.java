@@ -27,6 +27,11 @@ public class ApiExceptionHandler {
         return createResponse(exception.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(EmptyResourceException.class)
+    public ResponseEntity<ApiException> handleEmptyResource(EmptyResourceException exception){
+        return createResponse(exception.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
     private ResponseEntity<ApiException> createResponse(String message, HttpStatus httpStatus) {
         ApiException apiException = new ApiException(
                 message,

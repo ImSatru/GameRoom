@@ -1,8 +1,11 @@
 package org.sideichow.gameroomadminapi.service;
 
 import lombok.AllArgsConstructor;
+import org.sideichow.gameroomadminapi.exception.EmptyResourceException;
+import org.sideichow.gameroomadminapi.exception.ResourceNotFoundException;
 import org.sideichow.gameroomadminapi.model.Game;
 import org.sideichow.gameroomadminapi.repository.GameRepository;
+import org.sideichow.gameroomadminapi.repository.VideoGameRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,6 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 public class GameService {
     private final GameRepository gameRepository;
+    private final VideoGameRepository videoGameRepository;
 
     public Game getGameById(Long id) {
         return gameRepository.findById(id)
@@ -18,6 +22,10 @@ public class GameService {
     }
 
     public List<Game> getAllGames() {
+        if (gameRepository.findAll().isEmpty()){
+            throw new EmptyResourceException("No games found");
+        }
+
         return gameRepository.findAll();
     }
 
