@@ -1,4 +1,6 @@
 package org.sideichow.gameroomadminapi.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.sideichow.gameroomadminapi.model.enums.GameType;
@@ -24,6 +26,15 @@ public class Game {
 
     @Column(name = "active", nullable = false)
     private Boolean active;
+
+    @OneToOne
+    @JoinColumn(name = "videogame_id")
+    private VideoGame videoGame;
+
+    @OneToOne(mappedBy = "game")
+    @JsonIgnore
+    @ToString.Exclude
+    private Reservation reservation;
 
 
 
