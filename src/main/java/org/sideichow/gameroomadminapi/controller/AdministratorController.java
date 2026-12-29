@@ -28,4 +28,10 @@ public class AdministratorController {
     public AdministratorDTO createAdministrator(@Valid @RequestBody AdministratorRequestDTO request) {
         return administratorService.createAdministrator(request);
     }
+
+    @DeleteMapping("/delete/{id}")
+    public void deleteAdministrator(@PathVariable Long id){
+        administratorService.deleteAdministrator(id);
+
+    }
 }

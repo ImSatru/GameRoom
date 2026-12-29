@@ -42,4 +42,11 @@ public class AdministratorService {
         Administrator administrator = administratorRequestDTOMapper.apply(request);
         return administratorDTOMapper.apply(administratorRepository.save(administrator));
     }
+
+    public void deleteAdministrator(@NonNull Long id) {
+        if (!administratorRepository.existsById(id)){
+            throw new ResourceNotFoundException("This administrator with id " + id + " does not exist");
+        }
+        administratorRepository.deleteById(id);
+    }
 }
