@@ -22,8 +22,8 @@ public class Reservation {
     @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "game_id", nullable = false)
+    @OneToOne(optional = false)
+    @JoinColumn(name = "game_id", nullable = false, unique = true)
     private Game game;
 
     @ManyToOne
