@@ -24,7 +24,7 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiException> handleMethodArgumentNotValid(MethodArgumentNotValidException exception) {
-        return createResponse("Invalid input data", HttpStatus.BAD_REQUEST);
+        return createResponse(exception.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
     private ResponseEntity<ApiException> createResponse(String message, HttpStatus httpStatus) {
