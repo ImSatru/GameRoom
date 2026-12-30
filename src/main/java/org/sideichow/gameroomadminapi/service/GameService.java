@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.sideichow.gameroomadminapi.exception.EmptyResourceException;
 import org.sideichow.gameroomadminapi.exception.ResourceNotFoundException;
 import org.sideichow.gameroomadminapi.model.Game;
+import org.sideichow.gameroomadminapi.model.VideoGame;
 import org.sideichow.gameroomadminapi.repository.GameRepository;
 import org.sideichow.gameroomadminapi.repository.VideoGameRepository;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ public class GameService {
 
     public Game getGameById(Long id) {
         return gameRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Game with id " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Game with id " + id + " not found"));
     }
 
     public List<Game> getAllGames() {
@@ -30,37 +31,42 @@ public class GameService {
     }
 
     public List<Game> getActiveGames() {
+        if (gameRepository.findByActiveTrue().isEmpty()){
+            throw new EmptyResourceException("No active games found");
+        }
         return gameRepository.findByActiveTrue();
     }
 
     public Game createGame(Game game) {
+        if (gameRepository.existsById(game.getId())){
+            throw new RuntimeException("Game with id: " + game.getId() + " already exists");
+        }
+        if (!videoGameRepository.existsById(game.getVideoGame().getId())){
+            throw new ResourceNotFoundException("Videogame with id: " + game.getVideoGame().getId() + " not found");
+
+        }
+
         return gameRepository.save(game);
     }
 
-    public Game setActive(Long id){
-        if (!gameRepository.existsById(id)){
-            throw new RuntimeException("Game with id " + id + " not found");
-        }
-        if (gameRepository.existsByIdAndActiveTrue(id)){
+    public Game setActive(Long id) {
+        Game game = gameRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Game with id " + id + " not found"));
+        if (Boolean.TRUE.equals(game.getActive())) {
             throw new RuntimeException("Game with id " + id + " is already active");
         }
-        return gameRepository.findById(id).map(game -> {
-            game.setActive(true);
-            return gameRepository.save(game);
-        }).orElseThrow(() -> new RuntimeException("Game with id " + id + " not found"));
+        game.setActive(true);
+        return gameRepository.save(game);
     }
 
-    public Game setInactive(Long id){
-        if (!gameRepository.existsById(id)){
-            throw new RuntimeException("Game with id " + id + " not found");
-        }
-        if (!gameRepository.existsByIdAndActiveTrue(id)){
+    public Game setInactive(Long id) {
+        Game game = gameRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Game with id " + id + " not found"));
+        if (!Boolean.TRUE.equals(game.getActive())) {
             throw new RuntimeException("Game with id " + id + " is already inactive");
         }
-        return gameRepository.findById(id).map(game -> {
-            game.setActive(false);
-            return gameRepository.save(game);
-        }).orElseThrow(() -> new RuntimeException("Game with id " + id + " not found"));
+        game.setActive(false);
+        return gameRepository.save(game);
     }
 
 
